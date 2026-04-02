@@ -1,34 +1,43 @@
-# PetClinic (.NET 10 + Console) | A .NET Port of Spring PetClinic
-[![CI](https://github.com/fernandezja/petclinic-dotnet-console/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fernandezja/petclinic-dotnet-console/actions/workflows/ci.yml)
+# PetClinic .NET 10 Console App
 
-This repository is a non-official .NET 10 port of [Spring PetClinic](https://github.com/spring-projects/spring-petclinic), built with .NET console and Entity Framework Core.
+A migration of the classic Spring PetClinic to a .NET 10 console application with interactive UI using Spectre.Console and SQLite.
 
-Its purpose is to reproduce the original application's core functionality, domain model, and user experience, while leveraging modern .NET architectural patterns and practices such as clean layering, async/await, validation, automated testing, containerization with Docker, localization, and caching strategies.
+## Prerequisites
 
+- .NET 10 SDK
 
-> ⚠ **Non-Official Port Notice**
->
-> This repository is a **.NET 10 + Blazor Server port** of the original
-> [Spring PetClinic](https://github.com/spring-projects/spring-petclinic).
->
-> It is an independent reimplementation of the application's functionality
-> and architecture concepts within the .NET ecosystem.
->
-> This project is **not affiliated with, endorsed by, or maintained by**
-> the Spring Team, VMware, or Broadcom.
->
-> The original Spring PetClinic project is licensed under the Apache License 2.0.
+## Getting Started
 
+```bash
+# Restore dependencies
+dotnet restore
 
-## Legal Notice
+# Run the application (database is created automatically on first run)
+dotnet run --project src/PetClinicConsole
 
-This project is an educational and technical port of Spring PetClinic
-to the .NET platform.
+# Run tests
+dotnet test
+```
 
-It reimplements the domain model, UI flows, and use cases using:
-- .NET 10
-- Console (with [Spectre Console](https://github.com/spectreconsole))
-- Entity Framework Core
+## Features
 
-No official relationship exists between this repository and the
-Spring PetClinic maintainers
+- Owner Management — Search, add, edit, and delete pet owners
+- Pet Management — Add and manage pets per owner with type selection
+- Visit Tracking — Record and view veterinary visits per pet
+- Vet Directory — List, add, edit, and manage veterinarians and their specialties
+- SQLite Database — Local persistence, auto-seeded with sample data
+- Spectre.Console UI — Rich interactive terminal UI with colors, tables, and prompts
+
+## Architecture
+
+```
+src/PetClinicConsole/
+├── Domain/           # Entities and repository interfaces
+├── Infrastructure/   # EF Core DbContext, repositories, seeder
+├── Application/      # Business services and Result type
+└── UI/               # Spectre.Console menus and helpers
+```
+
+## Sample Data
+
+The app auto-seeds 10 owners, their pets (various types), 6 vets with specialties, and sample visits on first run.
