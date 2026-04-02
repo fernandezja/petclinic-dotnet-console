@@ -1,6 +1,9 @@
 # PetClinic .NET 10 Console App
 
+[![CI](https://github.com/fernandezja/petclinic-dotnet-console/actions/workflows/ci.yaml/badge.svg?branch=main)](https://github.com/fernandezja/petclinic-dotnet-console/actions/workflows/ci.yaml)
+
 A migration of the classic Spring PetClinic to a .NET 10 console application with interactive UI using Spectre.Console and SQLite.
+
 
 ## Prerequisites
 
